@@ -1,2 +1,2 @@
-# VSD-OpenLane-SKY130-Workshop
-Documentation and practical implementation of the VSD OpenLane SKY130 Workshop.
+# OpenLane-Based Physical Design Using SKY130
+Exploring the RTL-to-GDSII Flow with Open-Source EDA Tools.
