@@ -1,3 +1,21 @@
 # OpenLane-Based Physical Design Using SKY130
-Exploring the RTL-to-GDSII Flow with Open-Source EDA Tools.
-Exploring and implementing the PicoRV32A RISC-V processor using OpenLane and the SKY130 PDK, from RTL synthesis to physical design, including floorplanning, placement, CTS, routing and physical verification.
+
+This project explores the implementation of the PicoRV32A RISC-V processor using the OpenLane RTL-to-GDSII flow and the SKY130 Process Design Kit (PDK).
+
+It covers the journey from RTL synthesis to physical design and verification.
+
+Tools and Technologies
+
+OpenLane
+
+SKY130 PDK
+
+Yosys
+
+OpenROAD
+
+Magic
+
+Netgen
+
+Linux
