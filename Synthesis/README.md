@@ -29,6 +29,7 @@ While setting up OpenLane, the existing Docker alias interfered with the executi
 ```bash
 unalias docker
 ```
+[After unaliasing docker](../images/dockeralias.jpeg)
 
 After removing the alias, Docker commands could be executed normally.
 
