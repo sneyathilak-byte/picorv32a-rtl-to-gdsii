@@ -138,6 +138,32 @@ The synthesis statistics also show the individual SKY130 standard-cell types and
 
 ---
 
+### Flip-Flop Ratio
+
+The flip-flop ratio represents the percentage of flip-flops among the total number of cells in the synthesized design.
+
+**Calculation:**
+
+\[
+\text{Flip-Flop Ratio} = \frac{\text{Number of Flip-Flops}}{\text{Total Number of Cells}} \times 100
+\]
+
+Using the synthesis results:
+
+- Number of flip-flops (`dfxtp_2`) = 1,613
+- Total number of cells = 14,876
+
+\[
+= \frac{1613}{14876} \times 100
+\]
+
+\[
+\boxed{\text{Flip-Flop Ratio} = 10.84\%}
+\]
+
+
+----
+
 ### Tools Used
 
 - **Yosys** – Used to perform synthesis.
