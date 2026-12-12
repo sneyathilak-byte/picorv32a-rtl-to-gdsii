@@ -111,7 +111,7 @@ run_synthesis
 
 The synthesis process completed successfully, and the gate-level netlist was generated.
 
-![Synthesis Completion](../images/synthesis_completion.png)
+![Synthesis Completion](../images/synthesis_completion.jpeg)
 
 ### Synthesis Statistics
 
