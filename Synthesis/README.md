@@ -21,6 +21,16 @@ Moved to the OpenLane working directory using:
 ```bash
 cd ~/Desktop/work/tools/openlane_working_dir/openlane
 ```
+----
+### Troubleshooting: Docker Alias Issue
+
+While setting up OpenLane, the existing Docker alias interfered with the execution of Docker commands. To resolve this, the alias was removed using:
+
+```bash
+unalias docker
+```
+
+After removing the alias, Docker commands could be executed normally.
 
 ### Step 3: Start the Docker Container
 
@@ -47,25 +57,83 @@ Once inside the Docker container, OpenLane was started using:
 
 This opens the interactive OpenLane environment, where the design flow commands can be executed.
 
-----
-### Troubleshooting: Docker Alias Issue
+---
 
-While setting up OpenLane, the existing Docker alias interfered with the execution of Docker commands. To resolve this, the alias was removed using:
+### Step 5: Load the OpenLane Package
 
-```bash
-unalias docker
+At the OpenLane interactive prompt, the following command was executed:
+
+```tcl
+package require openlane 0.9
 ```
 
-After removing the alias, Docker commands could be executed normally.
+This loads the required OpenLane package.
+
+
+
 ## **Synthesis**
-
- Synthesis converts the Verilog RTL code of the PicoRV32A processor into a gate-level netlist using standard cells from the SKY130 library.
-
-
 
 After setting up OpenLane, the next step was to run synthesis for the PicoRV32A design.
 
 The Verilog files provided in the VSD environment were used for this process. Synthesis converts the RTL code into a gate-level netlist using standard cells from the SKY130 library.
+
+
+## 2. Preparing the PicoRV32A Design
+
+The PicoRV32A design was prepared using the following command:
+
+```tcl
+prep -design picorv32a
+```
+
+This prepares the design for the synthesis flow by loading its configuration and RTL files.
+
+![PicoRV32A Design Preparation](../images/design_preparation.png)
+
+## 3. Running Synthesis
+
+Synthesis converts the Verilog RTL code of the PicoRV32A processor into a gate-level netlist using standard cells from the SKY130 library.
+
+After preparing the design, synthesis was started using:
+
+```tcl
+run_synthesis
+```
+
+### Tools Used
+
+- **Yosys** – Used to perform synthesis.
+- **ABC** – Used for logic optimisation and mapping.
+
+### Synthesis Completion
+
+The synthesis process completed successfully, and the gate-level netlist was generated.
+
+![Synthesis Completion](../images/synthesis_completion.png)
+
+### Synthesis Statistics
+
+The synthesis output provided the following information about the design:
+
+| Parameter | Value |
+|---|---:|
+| Number of wires | 14,596 |
+| Number of wire bits | 14,978 |
+| Number of public wires | 1,565 |
+| Number of public wire bits | 1,947 |
+| Number of memories | 0 |
+| Number of memory bits | 0 |
+| Number of processes | 0 |
+| **Number of cells** | **14,876** |
+| **Chip area** | **147712.918400** |
+
+The synthesis statistics also show the individual SKY130 standard-cell types and their respective counts.
+
+![Synthesis Statistics](../images/synthesis_statistics_1.png)
+
+![Synthesis Statistics](../images/synthesis_statistics_2.png)
+
+---
 
 ### Tools Used
 
