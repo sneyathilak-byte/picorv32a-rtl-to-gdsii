@@ -132,9 +132,9 @@ The synthesis output provided the following information about the design:
 
 The synthesis statistics also show the individual SKY130 standard-cell types and their respective counts.
 
-![Synthesis Statistics](../images/synthesis_statistics_1.png)
+![Synthesis Statistics](../images/synthesis_statistics_1.jpeg)
 
-![Synthesis Statistics](../images/synthesis_statistics_2.png)
+![Synthesis Statistics](../images/synthesis_statistics_2.jpeg)
 
 ---
 
