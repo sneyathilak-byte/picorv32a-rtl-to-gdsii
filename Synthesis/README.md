@@ -29,7 +29,8 @@ While setting up OpenLane, the existing Docker alias interfered with the executi
 ```bash
 unalias docker
 ```
-[After unaliasing docker](../images/dockeralias.jpeg)
+
+![Unaliasing docker](../images/dockeralias.jpeg)
 
 After removing the alias, Docker commands could be executed normally.
 
@@ -70,7 +71,7 @@ package require openlane 0.9
 
 This loads the required OpenLane package.
 
-[Started Openlane interactive mode and loaded the package required](../images/openlane.jpeg)
+![Started Openlane interactive mode and loaded the package required](../images/openlane.jpeg)
 
 
 ## **Synthesis**
