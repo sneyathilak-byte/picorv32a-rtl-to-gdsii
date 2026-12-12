@@ -91,7 +91,7 @@ prep -design picorv32a
 
 This prepares the design for the synthesis flow by loading its configuration and RTL files.
 
-![PicoRV32A Design Preparation](../images/design_preparation.png)
+![PicoRV32A Design Preparation](../images/design_picor32a.jpeg)
 
 ## 3. Running Synthesis
 
