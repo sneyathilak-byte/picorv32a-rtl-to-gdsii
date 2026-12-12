@@ -136,6 +136,9 @@ The synthesis statistics also show the individual SKY130 standard-cell types and
 
 ![Synthesis Statistics](../images/synthesis_statistics_2.jpeg)
 
+
+The synthesis results show the mapped gate-level netlist of the PicoRV32A processor using SKY130 standard cells. The statistics provide information about the total number of cells, wires, and the area occupied by the synthesized design.
+
 ---
 
 ### Flip-Flop Ratio
@@ -144,23 +147,12 @@ The flip-flop ratio represents the percentage of flip-flops among the total numb
 
 **Calculation:**
 
-\[
-\text{Flip-Flop Ratio} = \frac{\text{Number of Flip-Flops}}{\text{Total Number of Cells}} \times 100
-\]
+### Flip-Flop Ratio
 
-Using the synthesis results:
-
-- Number of flip-flops (`dfxtp_2`) = 1,613
-- Total number of cells = 14,876
-
-\[
-= \frac{1613}{14876} \times 100
-\]
-
-\[
-\boxed{\text{Flip-Flop Ratio} = 10.84\%}
-\]
-
+Flip-flop ratio = flip-flops / total cells
+                = 1613 / 14876
+                = 0.1084
+                = 10.84% (about 1 flip-flop in every 10 cells)
 
 ----
 
