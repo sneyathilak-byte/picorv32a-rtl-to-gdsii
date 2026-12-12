@@ -71,7 +71,7 @@ package require openlane 0.9
 
 This loads the required OpenLane package.
 
-![Started Openlane interactive mode and loaded the package required](../images/openlane.jpeg)
+![Started Openlane interactive mode and loaded the package required](../images/Openlane.jpeg)
 
 
 ## **Synthesis**
