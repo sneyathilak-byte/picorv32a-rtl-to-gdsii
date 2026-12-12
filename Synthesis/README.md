@@ -29,7 +29,7 @@ While setting up OpenLane, the existing Docker alias interfered with the executi
 ```bash
 unalias docker
 ```
-![TROUBLE SHOOT](toubleshoot.jpg)
+![TROUBLE SHOOT](../images/toubleshoot.jpg)
 After removing the alias, Docker commands could be executed normally.
 
 ### Step 3: Start the Docker Container
