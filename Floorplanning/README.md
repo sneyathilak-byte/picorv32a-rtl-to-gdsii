@@ -55,25 +55,9 @@ During this stage, I observed the following operations:
 
 Each operation contributes to preparing the design for the following physical design stages.
 
-## 5. Core Area
 
-During floorplanning, OpenLane generates reports containing information about the core and die areas.
 
-I checked the core area report:
-
-`3-verilog2def.core_area.rpt`
-
-The reported coordinates were:
-
-```text
-5.52 10.88 655.04 658.24
-```
-
-These values represent the lower-left and upper-right coordinates of the core area.
-
-The core area defines the region where the standard cells are placed during the physical design process.
-
-## 6. I/O Pin Placement
+## 5. I/O Pin Placement
 
 Input and output pins are the connections through which the design communicates with external circuits.
 
@@ -81,7 +65,7 @@ During floorplanning, OpenLane performs I/O pin placement around the core bounda
 
 The horizontal and vertical metal layers used for this placement are controlled by the parameters `FP_IO_HMETAL` and `FP_IO_VMETAL`.
 
-## 7. Tap Cells and Decap Cells
+## 6. Tap Cells and Decap Cells
 
 Tap cells are inserted during floorplanning as part of the physical design process.
 
@@ -89,7 +73,7 @@ They provide well and substrate connections and help prevent latch-up in CMOS ci
 
 Decap cells are used to provide local capacitance in the power distribution network and help reduce power supply noise.
 
-## 8. Power Distribution Network (PDN)
+## 7. Power Distribution Network (PDN)
 
 A Power Distribution Network (PDN) is required to distribute power and ground connections throughout the chip.
 
@@ -97,7 +81,7 @@ It provides the supply connections needed by the standard cells.
 
 During floorplanning, OpenLane generates the initial power distribution network for the design.
 
-## 9. Floorplan Visualization Using Magic
+## 8. Floorplan Visualization Using Magic
 
 After generating the floorplan, I used Magic to visualize the design.
 
@@ -111,10 +95,11 @@ The merged LEF provides the technology and standard-cell information, while the 
 
 Using Magic, I was able to view the generated floorplan and observe its physical layout.
 
-## 10. Results and Observations
+## 9. Results and Observations
 
 Through this stage, I explored how a synthesized netlist is prepared for physical implementation.
 
 I also learned about core area, floorplanning parameters, I/O pin placement, tap cells and the power distribution network.
 
 Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design.sss
+ this was u gave frist see
