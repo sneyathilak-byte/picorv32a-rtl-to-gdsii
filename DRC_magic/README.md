@@ -1,19 +1,19 @@
-# Day 3 — Design Rule Checking (DRC) Using Magic
+Design Rule Checking (DRC) Using Magic
 
 ## 1. Objective
 
-The objective of this exercise was to understand Design Rule Checking (DRC) in the SKY130 PDK and investigate incorrectly implemented or missing design rules in the older Magic technology file.
+The objective of this exercise was to understand Design Rule Checking (DRC) in the SKY130 PDK and investigate the implementation of selected design rules in the Magic technology file.
 
-Design Rule Checking verifies whether a layout follows the manufacturing constraints specified by the foundry.
+DRC verifies whether a layout follows the manufacturing constraints specified by the foundry.
 
 These constraints include:
 - Minimum spacing between different layers.
 - Minimum width of layout geometries.
-- Spacing between resistors and diffusion regions.
+- Spacing between resistor and diffusion regions.
 - Well-related design constraints.
 - Proper tap placement.
 
-For this exercise, Magic was used to inspect layout geometries, identify DRC violations and modify the SKY130 technology file to investigate the behaviour of selected rules.
+Magic VLSI was used to inspect layouts, investigate DRC violations and modify selected rules in the SKY130A technology file.
 
 ## 2. Tools and Environment
 
@@ -29,23 +29,38 @@ Working directory:
 cd ~/Desktop/work/tools/openlane_working_dir/openlane/vsdstdcelldesign/drc_tests
 ```
 
-The test directory contains the Magic layout files and configuration required for investigating the DRC rules.
+### Files Used
 
-## 3. Understanding the Magic Technology File
+| File | Purpose |
+|---|---|
+| `sky130A.tech` | Technology file containing DRC definitions |
+| `sky130A.tech.backup` | Original technology-file backup |
+| `.magicrc` | Magic configuration |
+| `poly.mag` | Poly layout investigation |
+| `nwell.mag` | N-well layout investigation |
 
-The SKY130 Magic technology file contains the definitions of the process layers, design rules and other technology-specific information.
+## 3. Poly Layout Investigation
 
-The DRC section defines the geometric constraints that Magic checks when analysing a layout.
+### Objective
 
-The technology file was inspected to locate the relevant rule definitions.
+The first part involved examining the polysilicon layout in Magic and understanding how layout geometries interact with the defined design rules.
 
-The following files were used during the exercise:
+### Procedure
 
-- `sky130A.tech` — Technology file containing the DRC definitions.
-- `sky130A.tech.backup` — Original backup used for comparison.
-- `.magicrc` — Magic configuration file.
-- `poly.mag` — Layout used to investigate Poly.9.
-- `nwell.mag` — Layout used to investigate Nwell.4.
+- Opened the `poly.mag` layout in Magic.
+- Inspected the existing layout geometries.
+- Worked with the layout using Magic's editing and geometry tools.
+- Experimented with copying and arranging geometrical shapes.
+- Reloaded the technology file to investigate the corresponding DRC behaviour.
+- Ran DRC checks to identify reported violations.
+
+### Observation
+
+During the investigation, Magic reported **53 DRC errors** for the layout.
+
+This provided an opportunity to examine how layout geometry and technology-file rules influence DRC results.
+
+The reported errors were investigated as part of the exercise rather than treated as successfully resolved violations.
 
 ## 4. Poly.9 — Poly Resistor Spacing Rule
 
@@ -53,27 +68,25 @@ The following files were used during the exercise:
 
 The Poly.9 rule concerns the required spacing between polysilicon resistor geometries and nearby layers.
 
-The minimum spacing considered in this exercise was:
+The minimum spacing investigated in this exercise was:
 
-**0.48 µm**
-
-The existing technology-file definition was inspected to understand how the rule was implemented.
+**480 nm (0.48 µm)**
 
 ### Investigation
 
-The `poly.mag` layout was loaded in Magic to inspect the relevant resistor geometry.
+The Poly.9 definitions were located in the DRC section of `sky130A.tech`.
 
-The existing Poly.9 definition was examined in `sky130A.tech`.
+The existing definitions were inspected using terminal commands and compared against the original backup.
 
-The rule definitions were modified to investigate the spacing checks involving:
-
-- Polysilicon resistor geometries.
-- Different diffusion geometries.
-- Non-resistor polysilicon geometries.
+The investigation focused on:
+- NPRES resistor spacing.
+- Spacing between resistor geometries and diffusion layers.
+- Spacing between resistor geometries and non-resistor polysilicon layers.
+- XHRPOLY and UHRPOLY resistor-spacing definitions.
 
 ### Technology File Modifications
 
-The following rule definitions were added or modified:
+The following definitions were added or modified:
 
 ```tcl
 spacing npres alldiff 480 touching_illegal \
@@ -83,44 +96,42 @@ spacing npres allpolynonres 480 touching_illegal \
 "poly.resistor spacing to N-tap < %d (poly.9)"
 ```
 
-Additional rule modification:
+An additional definition was introduced for XHRPOLY/UHRPOLY:
 
 ```tcl
 spacing xhrpoly,uhrpoly,xpc allpolynonres 480 touching_illegal \
 "xhrpoly/uhrpoly resistor spacing to diffusion < %d (poly.9)"
 ```
 
-The existing `alldiff` spacing definition for `xhrpoly,uhrpoly,xpc` was also retained.
+The existing `alldiff` spacing definition for `xhrpoly,uhrpoly,xpc` was retained.
 
 ### Reloading the Technology File
 
-After editing the technology file, the updated definitions were loaded into Magic:
+After modifying the technology file, the updated definitions were loaded into Magic:
 
 ```tcl
 tech load sky130A.tech
 ```
 
-The DRC check was then run:
+The DRC check was performed using:
 
 ```tcl
 drc check
 ```
 
-To inspect the reason for a selected DRC violation:
+To investigate a selected violation:
 
 ```tcl
 drc why
 ```
 
-This exercise helped demonstrate how modifications to the technology file affect the DRC rules applied by Magic.
+The changes were compared against the original backup to inspect the modifications.
 
 ## 5. Nwell.4 — N-Well Tap Rule
 
 ### Objective
 
-The Nwell.4 rule concerns the presence of an appropriate tap for an N-well region.
-
-The exercise investigated how Magic handles the detection of an N-well region without the required tap.
+The Nwell.4 investigation focused on the detection of N-well regions without the required tap.
 
 ### Investigation
 
@@ -130,9 +141,9 @@ The `nwell.mag` layout was loaded:
 load nwell.mag
 ```
 
-The Nwell.4 rule was investigated in the DRC section of `sky130A.tech`.
+The Nwell.4 definition was investigated in the DRC section of `sky130A.tech`.
 
-A rule definition was added for the full DRC variant:
+A rule definition was added under the full DRC variant:
 
 ```tcl
 variants (full)
@@ -141,7 +152,9 @@ variants (full)
 variants *
 ```
 
-The technology file was reloaded:
+### Loading and Testing
+
+The modified technology file was loaded:
 
 ```tcl
 tech load sky130A.tech
@@ -159,7 +172,7 @@ The DRC check was executed:
 drc check
 ```
 
-The reported DRC count was inspected:
+The error count was inspected:
 
 ```tcl
 drc count
@@ -167,22 +180,18 @@ drc count
 
 ### Observation
 
-The Nwell.4 investigation demonstrated the importance of selecting the appropriate DRC style when checking rules that are implemented only in the full DRC variant.
+The Nwell.4 investigation demonstrated the importance of selecting the appropriate DRC style when checking rules implemented under the full DRC variant.
 
-The rule modification was attempted and loaded, but complete verification of the Nwell.4 violation was not achieved because the `drc find` command caused Magic to crash.
+The modified rule was loaded and tested. However, complete verification of the expected violation remained pending because the `drc find` command caused Magic to crash.
 
-Therefore, this rule is documented as an ongoing verification task.
-
-## 6. DRC Commands Used
-
-The following Magic commands were used during the exercise:
+## 6. Magic Commands Used
 
 | Command | Purpose |
 |---|---|
 | `load poly.mag` | Load the Poly layout |
 | `load nwell.mag` | Load the N-well layout |
 | `tech load sky130A.tech` | Load the modified technology file |
-| `drc check` | Run the DRC check |
+| `drc check` | Execute DRC |
 | `drc why` | Inspect the reason for a selected violation |
 | `drc count` | Display the DRC error count |
 | `drc style drc(full)` | Select the full DRC style |
@@ -191,20 +200,32 @@ The following Magic commands were used during the exercise:
 
 Through this exercise, I explored:
 
-1. The structure and purpose of the DRC section in a Magic technology file.
-2. How minimum spacing constraints are defined.
-3. How Poly.9 resistor-spacing rules are represented in the SKY130A technology file.
-4. How different layer combinations affect DRC rule checking.
-5. How N-well tap-related rules are implemented.
-6. The difference between standard and full DRC styles.
-7. How to reload modified technology files and rerun DRC checks.
-8. Why verifying the actual layout behaviour is important after modifying a rule.
+1. The purpose of Design Rule Checking in physical layout design.
+2. How Magic interprets layout geometries and identifies violations.
+3. The structure of the DRC section in a technology file.
+4. How minimum spacing rules are defined.
+5. How Poly.9 resistor-spacing definitions are implemented.
+6. How different layer combinations influence spacing checks.
+7. How N-well tap-related rules are represented.
+8. The difference between standard and full DRC styles.
+9. How to modify, reload and investigate technology-file rules.
+10. Why DRC verification is necessary after modifying technology definitions.
 
-## 8. Current Status
+## 8. Exercise Status
 
-- Poly.9: Technology-file modifications made and loaded for testing.
-- Nwell.4: Rule modification made and loaded; complete violation verification remains pending.
-- DRC testing: Performed using Magic on the supplied test layouts.
-- Technology-file comparison: Original backup retained for reference.
+| Task | Status |
+|---|---|
+| Poly layout investigation | Performed |
+| Poly layout geometry editing | Performed |
+| Initial DRC investigation | Performed — 53 errors reported |
+| Poly.9 technology-file investigation | Performed |
+| Poly.9 rule modifications | Made and loaded for testing |
+| Nwell.4 rule investigation | Performed |
+| Nwell.4 rule modification | Made and loaded |
+| Complete Nwell.4 verification | Pending |
 
-This exercise provided practical experience with the relationship between the SKY130 process design rules, Magic technology-file definitions and layout-level DRC checking.
+## 9. Conclusion
+
+This exercise provided practical experience with Magic VLSI's DRC functionality and the SKY130A technology file.
+
+By investigating Poly.9 and Nwell.4, I explored how design rules are defined, modified and tested. The exercise also demonstrated the importance of comparing technology-file changes against an original backup and verifying the resulting DRC behaviour.
