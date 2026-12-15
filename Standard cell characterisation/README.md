@@ -1,172 +1,354 @@
-# Topic 2: CMOS Inverter Layout and Timing Characterization
+# CMOS Inverter Layout and Timing Characterization Using Magic and NGSPICE
 
-## Contents
+## 1. Introduction
 
-1. Design and Layout Exploration
-2. SPICE Netlist Extraction
-3. Preparing and Running NGSPICE Simulation
-4. Reading Waveforms and Measuring Timing
-5. Summary of Measured Values
+In this section, a CMOS inverter standard cell was explored and characterized using the Magic VLSI layout tool and NGSPICE simulator.
 
----
+The main objective was to understand the physical layout of a CMOS inverter, identify its PMOS and NMOS transistors, examine their connections, extract the layout into a SPICE netlist, and perform transient simulation to study its timing characteristics.
 
-# 1. Design and Layout Exploration
+The following activities were performed:
 
-The objective of this stage was to understand the layout and electrical structure of a CMOS inverter using the SKY130 PDK.
-
-The existing inverter layout was explored using Magic VLSI Layout Tool.
-
-### 1.1 Initial Setup and Layout Inspection
-
-The working directory was opened and the available design files were inspected.
-
-The inverter layout file used for this activity was:
-
-`sky130_inv.mag`
-
-**Screenshot 1 – Initial setup and directory inspection**
-
-![Screenshot 1](images/01_setup.png)
-
-### 1.2 CMOS Inverter Layout in Magic
-
-The CMOS inverter layout was opened in Magic to examine its physical structure and different layers.
-
-The inverter consists of:
-- PMOS transistor
-- NMOS transistor
-- Input terminal (A)
-- Output terminal (Y)
-- Positive supply (VPWR)
-- Ground (VGND)
-
-**Screenshot 2 – CMOS inverter layout**
-
-![Screenshot 2](images/02_inverter_layout.png)
-
-### 1.3 Identification of NMOS and PMOS
-
-The NMOS and PMOS transistor regions were examined in the layout.
-
-Their connections and positions were studied to understand how the CMOS inverter is physically implemented.
-
-**Screenshot 3 – NMOS and PMOS identification**
-
-![Screenshot 3](images/03_transistor_identification.png)
-
-### 1.4 Connectivity Inspection
-
-The connectivity of the inverter was examined.
-
-The following connections were verified:
-
-- PMOS drain and NMOS drain connected to output Y.
-- PMOS source connected to VPWR.
-- NMOS source connected to VGND.
-- Both transistor gates connected to input A.
-
-**Screenshot 4 – Inverter connectivity inspection**
-
-![Screenshot 4](images/04_connectivity.png)
+1. Exploring the CMOS inverter layout in Magic.
+2. Identifying the PMOS and NMOS transistors.
+3. Understanding the connections between the transistors and the input/output terminals.
+4. Extracting the SPICE netlist from the layout.
+5. Preparing the SPICE simulation file using transistor model libraries.
+6. Running transient simulation using NGSPICE.
+7. Measuring output rise time and fall time.
+8. Understanding propagation delay using the 50% voltage crossing.
 
 ---
 
-# 2. SPICE Netlist Extraction
+## 2. Exploring the CMOS Inverter Layout Using Magic
 
-The inverter layout was extracted into a SPICE netlist using Magic.
+### 2.1 Opening the Inverter Layout
 
-The extracted netlist contains transistor instances and parasitic capacitances associated with the layout.
+The custom standard-cell design repository was used to access the CMOS inverter layout.
 
-The extracted file was inspected before preparing a separate simulation deck.
+The inverter layout was opened in Magic using the Sky130 technology file.
 
-**Screenshot 5 – SPICE extraction**
+Command used:
 
-![Screenshot 5](images/05_spice_extraction.png)
+```bash
+magic -T sky130A.tech sky130_inv.mag &
+```
 
-**Screenshot 6 – Extracted SPICE netlist**
+This opened the CMOS inverter layout in the Magic layout editor.
 
-![Screenshot 6](images/06_extracted_netlist.png)
+The `.mag` file contains the physical layout information of the inverter, including its different semiconductor and interconnect layers.
+
+**Screenshot 1: Opening the CMOS inverter layout**
+
+![Opening Magic](images/01_magic_open.png)
+
+### 2.2 Understanding the Different Layout Layers
+
+The CMOS inverter layout consists of different layers representing the physical structure of the transistors and their interconnections.
+
+While exploring the layout in Magic, the different layers were identified based on their appearance.
+
+Some important layers include:
+
+- **N-well:** The region in which the PMOS transistor is fabricated.
+- **N-diffusion:** Used to form the source and drain regions of the NMOS transistor.
+- **P-diffusion:** Used to form the source and drain regions of the PMOS transistor.
+- **Polysilicon:** Forms the transistor gate.
+- **Local interconnect and metal layers:** Used to connect different transistor terminals and carry signals.
+- **Contacts and vias:** Provide electrical connections between different layers.
+
+The different layer colors help distinguish the physical regions of the layout.
+
+**Screenshot 2: Different layers in the CMOS inverter layout**
+
+![Layout Layers](images/02_layout_layers.png)
 
 ---
 
-# 3. Preparing and Running NGSPICE Simulation
+## 3. Identification of PMOS and NMOS Transistors
 
-NGSPICE was used to simulate the transient response of the CMOS inverter.
+A CMOS inverter consists of two MOS transistors:
 
-A separate simulation file named `sky130_inv_sim.spice` was prepared.
+1. PMOS transistor at the upper part of the layout.
+2. NMOS transistor at the lower part of the layout.
 
-The simulation deck includes:
-- NMOS and PMOS transistor model files.
-- Transistor dimensions.
-- Power supply definitions.
-- Input pulse source.
-- Extracted parasitic capacitances.
-- Transient analysis command.
+Both transistors share a common gate connection, which acts as the input terminal.
 
-### 3.1 Simulation Parameters
+Their drain terminals are connected together to form the output terminal.
+
+### 3.1 PMOS Transistor Identification
+
+The PMOS transistor is located in the N-well region.
+
+Its source terminal is connected to the positive supply voltage (VPWR), while its drain terminal is connected to the inverter output.
+
+The gate terminal is connected to the input signal.
+
+**Screenshot 3: Identification of the PMOS transistor**
+
+![PMOS](images/03_pmos_identification.png)
+
+### 3.2 NMOS Transistor Identification
+
+The NMOS transistor is located in the lower part of the layout.
+
+Its source terminal is connected to ground (VGND), while its drain terminal is connected to the common output node.
+
+Its gate terminal is connected to the same input as the PMOS transistor.
+
+**Screenshot 4: Identification of the NMOS transistor**
+
+![NMOS](images/04_nmos_identification.png)
+
+### 3.3 Understanding the Transistor Connections
+
+The CMOS inverter has the following connections:
+
+| Terminal | Connection |
+|---|---|
+| PMOS Source | VPWR |
+| PMOS Gate | Input A |
+| PMOS Drain | Output Y |
+| NMOS Source | VGND |
+| NMOS Gate | Input A |
+| NMOS Drain | Output Y |
+
+The PMOS and NMOS gates are connected together to form the input terminal A.
+
+Similarly, their drains are connected together to form the output terminal Y.
+
+This arrangement allows the inverter to produce the complement of its input.
+
+| Input A | Output Y |
+|---|---|
+| LOW | HIGH |
+| HIGH | LOW |
+
+**Screenshot 5: Verification of input and output connectivity**
+
+![Connectivity](images/05_connectivity.png)
+
+---
+
+## 4. SPICE Netlist Extraction Using Magic
+
+After exploring the inverter layout and understanding its transistor connections, the next step was to extract the electrical information from the physical layout.
+
+This process converts the layout information into a SPICE-compatible representation.
+
+### 4.1 Extracting Layout Information
+
+The following command was entered in the Magic TKCon window:
+
+```tcl
+extract all
+```
+
+This command extracts the electrical information from the layout and generates an extraction file.
+
+### 4.2 Generating the SPICE Netlist
+
+The following commands were executed:
+
+```tcl
+ext2spice cthresh 0 rthresh 0
+ext2spice
+```
+
+The first command configures the extraction thresholds for capacitance and resistance.
+
+The second command generates the SPICE netlist from the extracted layout.
+
+The generated netlist contains the transistor connections and extracted parasitic components.
+
+**Screenshot 6: Executing extraction commands in Magic**
+
+![Extraction](images/06_extraction_commands.png)
+
+**Screenshot 7: Generated SPICE netlist**
+
+![SPICE Netlist](images/07_spice_netlist.png)
+
+---
+
+## 5. Preparing the NGSPICE Simulation File
+
+After extracting the netlist, a separate simulation file was prepared to characterize the inverter using the transistor model libraries.
+
+The simulation file used was:
+
+```text
+sky130_inv_sim.spice
+```
+
+The NMOS and PMOS model libraries were included in the simulation file.
+
+The transistor model names used were:
+
+- NMOS: `nshort_model.0`
+- PMOS: `pshort_model.0`
+
+### 5.1 Transistor Configuration
+
+The transistor dimensions used in the simulation were:
 
 | Parameter | Value |
-|---|---|
-| Supply voltage (VDD) | 3.3 V |
-| Input voltage | 0–3.3 V |
-| Pulse width | 2 ns |
-| Pulse period | 4 ns |
-| Input rise time | 100 ps |
-| Input fall time | 100 ps |
-| Transient duration | 20 ns |
-| Transient step | 10 ps |
+|---|---:|
+| NMOS Width | 1.26 µm |
+| NMOS Length | 0.15 µm |
+| PMOS Width | 1.26 µm |
+| PMOS Length | 0.15 µm |
 
-**Screenshot 7 – Simulation deck**
+The transistor terminals were connected in the order:
 
-![Screenshot 7](images/07_simulation_deck.png)
+**Drain – Gate – Source – Substrate**
 
-### 3.2 Running the Simulation
+### 5.2 Supply Voltage and Input Pulse
 
-The simulation was executed using NGSPICE.
+The supply voltage was defined as:
 
-Command:
+\[
+V_{DD}=3.3\,V
+\]
 
-`ngspice sky130_inv_sim.spice`
+The input was configured as a pulse signal switching between 0 V and 3.3 V.
 
-The input and output voltage waveforms were plotted to observe the inverter switching behaviour.
+The pulse parameters were:
 
-**Screenshot 8 – NGSPICE simulation**
+| Parameter | Value |
+|---|---:|
+| Initial Voltage | 0 V |
+| Pulse Voltage | 3.3 V |
+| Rise Time | 100 ps |
+| Fall Time | 100 ps |
+| Pulse Width | 2 ns |
+| Period | 4 ns |
 
-![Screenshot 8](images/08_ngspice_simulation.png)
+### 5.3 Extracted Parasitic Capacitances
 
-### 3.3 Input and Output Waveforms
+The extracted parasitic capacitances were also included in the simulation.
 
-The input and output waveforms were observed.
+| Capacitor | Connection | Capacitance |
+|---|---|---:|
+| C0 | Y – VPWR | 0.117 fF |
+| C1 | Y – A | 0.0754 fF |
+| C2 | VPWR – A | 0.0774 fF |
+| C3 | Y – VGND | 2 fF |
+| C4 | A – VGND | 0.45 fF |
+| C5 | VPWR – VGND | 0.781 fF |
 
-As expected for a CMOS inverter, the output voltage changes in the opposite direction to the input voltage.
+These capacitances represent parasitic effects associated with the layout.
 
-When the input is HIGH, the output is LOW, and when the input is LOW, the output is HIGH.
+### 5.4 Transient Analysis Configuration
 
-**Screenshot 9 – Transient waveform**
+The transient analysis command used was:
 
-![Screenshot 9](images/09_transient_waveform.png)
+```spice
+.tran 10p 20n
+```
+
+Here:
+
+- `10p` represents the simulation time step of 10 picoseconds.
+- `20n` represents the total simulation duration of 20 nanoseconds.
+
+The simulation was configured to observe the input and output waveforms over multiple switching cycles.
+
+**Screenshot 8: Final NGSPICE simulation file**
+
+![Simulation File](images/08_simulation_file.png)
 
 ---
 
-# 4. Reading Waveforms and Measuring Timing
+## 6. Running the Simulation Using NGSPICE
 
-The output transition times were measured using the waveform cursor in NGSPICE.
+The simulation was started from the inverter working directory using:
 
-The supply voltage used in the simulation was 3.3 V.
+```bash
+ngspice sky130_inv_sim.spice
+```
 
-Therefore, the measurement levels are:
+The transient simulation was executed, and the input and output voltage waveforms were observed.
 
-- 20% of VDD = 0.66 V
-- 50% of VDD = 1.65 V
-- 80% of VDD = 2.64 V
+The plotted signals were:
 
-## 4.1 Rise Transition Time
+- V(A): Input voltage waveform.
+- V(Y): Output voltage waveform.
 
-Rise transition time is the time taken by the output waveform to rise from 20% to 80% of its voltage swing.
+The output waveform showed the inverted response of the input signal.
 
-The output rising edge was examined using the waveform cursor.
+When the input was LOW, the output was HIGH. When the input was HIGH, the output was LOW.
 
-### Measured Coordinates
+**Screenshot 9: NGSPICE transient simulation waveform**
+
+![Transient Waveform](images/09_transient_waveform.png)
+
+---
+
+## 7. Timing Characterization
+
+After obtaining the transient waveform, the output transition times were measured using the NGSPICE waveform cursor.
+
+The timing measurements were performed using 20%, 50%, and 80% of the supply voltage.
+
+### 7.1 Calculation of Reference Voltage Levels
+
+The supply voltage used was:
+
+\[
+V_{DD}=3.3\,V
+\]
+
+The reference voltage levels were calculated as follows.
+
+**20% voltage level:**
+
+\[
+V_{20\%}=0.20\times V_{DD}
+\]
+
+\[
+=0.20\times3.3
+\]
+
+\[
+\boxed{V_{20\%}=0.66\,V}
+\]
+
+**50% voltage level:**
+
+\[
+V_{50\%}=0.50\times V_{DD}
+\]
+
+\[
+=0.50\times3.3
+\]
+
+\[
+\boxed{V_{50\%}=1.65\,V}
+\]
+
+**80% voltage level:**
+
+\[
+V_{80\%}=0.80\times V_{DD}
+\]
+
+\[
+=0.80\times3.3
+\]
+
+\[
+\boxed{V_{80\%}=2.64\,V}
+\]
+
+These reference levels were used to identify the corresponding points on the output waveform.
+
+### 7.2 Rise Transition Time Calculation
+
+Rise transition time is the time required for the output voltage to increase from 20% to 80% of its final voltage.
+
+From the NGSPICE waveform, the following cursor readings were obtained:
 
 | Percentage | Voltage | Time |
 |---|---:|---:|
@@ -174,31 +356,51 @@ The output rising edge was examined using the waveform cursor.
 | 50% | 1.65288 V | 4.05068 ns |
 | 80% | 2.63979 V | 4.07978 ns |
 
-**Screenshot 10 – Output rising transition measurements**
+The rise transition time is calculated using:
 
-![Screenshot 10](images/10_rising_transition.png)
+\[
+t_r=t_{80\%}-t_{20\%}
+\]
 
-### Calculation
+Substituting the measured values:
 
-Rise transition time:
+\[
+t_r=4.07978-4.02000
+\]
 
-`t_r = t_80% - t_20%`
+\[
+t_r=0.05978\,ns
+\]
 
-`t_r = 4.07978 - 4.02000`
+Since:
 
-`t_r = 0.05978 ns`
+\[
+1\,ns=1000\,ps
+\]
 
-Therefore,
+Therefore:
 
-**Rise Transition Time = 59.78 ps**
+\[
+t_r=0.05978\times1000
+\]
 
-## 4.2 Fall Transition Time
+\[
+\boxed{t_r=59.78\,ps}
+\]
 
-Fall transition time is the time taken by the output waveform to fall from 80% to 20% of its voltage swing.
+Thus, the measured output rise transition time is **59.78 ps**.
 
-The output falling edge was examined using the waveform cursor.
+The 50% crossing was also recorded at 4.05068 ns for propagation delay calculation.
 
-### Measured Coordinates
+**Screenshot 10: Output rising transition and cursor measurements**
+
+![Rise Transition](images/10_rise_transition.png)
+
+### 7.3 Fall Transition Time Calculation
+
+Fall transition time is the time required for the output voltage to decrease from 80% to 20% of its initial voltage.
+
+The following cursor readings were obtained from the falling edge of the output waveform:
 
 | Percentage | Voltage | Time |
 |---|---:|---:|
@@ -206,42 +408,100 @@ The output falling edge was examined using the waveform cursor.
 | 50% | 1.65007 V | 2.15000 ns |
 | 20% | 0.660208 V | 2.17952 ns |
 
-**Screenshot 11 – Output falling transition measurements**
+The fall transition time is calculated using:
 
-![Screenshot 11](images/11_falling_transition.png)
+\[
+t_f=t_{20\%}-t_{80\%}
+\]
 
-### Calculation
+Substituting the measured values:
 
-Fall transition time:
+\[
+t_f=2.17952-2.11975
+\]
 
-`t_f = t_20% - t_80%`
+\[
+t_f=0.05977\,ns
+\]
 
-`t_f = 2.17952 - 2.11975`
+Converting into picoseconds:
 
-`t_f = 0.05977 ns`
+\[
+t_f=0.05977\times1000
+\]
 
-Therefore,
+\[
+\boxed{t_f=59.77\,ps}
+\]
 
-**Fall Transition Time = 59.77 ps**
+Thus, the measured output fall transition time is **59.77 ps**.
+
+The 50% crossing was recorded at 2.15000 ns for propagation delay calculation.
+
+**Screenshot 11: Output falling transition and cursor measurements**
+
+![Fall Transition](images/11_fall_transition.png)
+
+### 7.4 Understanding Propagation Delay
+
+Propagation delay is the time difference between the 50% voltage crossing of the input signal and the corresponding 50% voltage crossing of the output signal.
+
+For a CMOS inverter, two propagation delays are considered.
+
+**1. High-to-Low propagation delay (\(t_{PHL}\))**
+
+This is the time taken by the output to change from HIGH to LOW when the input changes from LOW to HIGH.
+
+\[
+t_{PHL}=t_{\text{output falling, 50\%}}-
+t_{\text{input rising, 50\%}}
+\]
+
+**2. Low-to-High propagation delay (\(t_{PLH}\))**
+
+This is the time taken by the output to change from LOW to HIGH when the input changes from HIGH to LOW.
+
+\[
+t_{PLH}=t_{\text{output rising, 50\%}}-
+t_{\text{input falling, 50\%}}
+\]
+
+The output 50% crossing measurements obtained were:
+
+| Output Transition | 50% Crossing Time |
+|---|---:|
+| Falling | 2.15000 ns |
+| Rising | 4.05068 ns |
+
+The corresponding input 50% crossing times are required to complete the propagation delay calculations.
+
+*Propagation delay calculations will be added after verifying the input 50% crossing measurements.*
 
 ---
 
-# 5. Summary of Measured Values
+## 8. Summary of Results
 
-| Measurement | Result |
+The following results were obtained from the NGSPICE transient simulation:
+
+| Parameter | Measured Value |
 |---|---:|
-| Rise Transition Time (20–80%) | 59.78 ps |
-| Fall Transition Time (80–20%) | 59.77 ps |
+| Supply Voltage | 3.3 V |
+| 20% Reference Voltage | 0.66 V |
+| 50% Reference Voltage | 1.65 V |
+| 80% Reference Voltage | 2.64 V |
+| Output Rise Transition Time | 59.78 ps |
+| Output Fall Transition Time | 59.77 ps |
+| Output Rising 50% Crossing | 4.05068 ns |
+| Output Falling 50% Crossing | 2.15000 ns |
 
-Both the rise and fall transition times are approximately 60 ps.
+## 9. Conclusion
 
-## 6. Next Steps
+Through this experiment, the physical layout of a CMOS inverter was explored using Magic. The PMOS and NMOS transistors were identified, and their input, output, supply, and ground connections were examined.
 
-The next activity is the characterization and physical preparation of the inverter standard cell, including:
+The layout was then extracted into a SPICE netlist and used to perform transient simulation in NGSPICE.
 
-- Magic layout examination.
-- Design Rule Checking (DRC).
-- LEF generation.
-- Further standard-cell integration activities.
+The resulting waveforms were used to measure the output rise and fall transition times using the 20% and 80% voltage levels. The 50% voltage crossings were also recorded for propagation delay analysis.
 
-Propagation delay measurements will be added after completing the input and output 50% crossing measurements.
+The measured output rise transition time was 59.78 ps, while the fall transition time was 59.77 ps.
+
+This exercise provided practical experience with CMOS inverter layout exploration, parasitic extraction, SPICE simulation, and timing characterization.
