@@ -34,6 +34,8 @@ I loaded the existing run using:
 prep -design picorv32a -tag 12-12_05-37
 ```
 
+
+
 This allowed me to continue the physical design process from the previously generated synthesis results.
 
 ## 4. Floorplanning Execution
@@ -72,6 +74,8 @@ Tap cells are inserted during floorplanning as part of the physical design proce
 
 They provide well and substrate connections and help prevent latch-up in CMOS circuits.
 
+<img width="1281" height="765" alt="image" src="https://github.com/user-attachments/assets/f2ebdbed-a0ac-46ea-9d22-6596894f8f82" />
+
 Decap cells are used to provide local capacitance in the power distribution network and help reduce power supply noise.
 
 ## 7. Power Distribution Network (PDN)
@@ -95,6 +99,16 @@ For this, I used:
 The merged LEF provides the technology and standard-cell information, while the DEF file contains the physical design information.
 
 Using Magic, I was able to view the generated floorplan and observe its physical layout.
+<img width="1288" height="763" alt="image" src="https://github.com/user-attachments/assets/8f566343-fd27-4684-bba9-1dd67fb5a30a" />
+ 
+ cells in picorv32a
+ 
+ <img width="1275" height="769" alt="image" src="https://github.com/user-attachments/assets/f9d810bd-883e-4eb3-b35c-5b7df5683ee1" />
+
+
+ <img width="958" height="601" alt="image" src="https://github.com/user-attachments/assets/600f0662-e227-409d-8be8-1c40d0187c75" />
+
+
 
 ## 9. Results and Observations
 
@@ -103,6 +117,13 @@ Through this stage, I explored how a synthesized netlist is prepared for physica
 I also learned about core area, floorplanning parameters, I/O pin placement, tap cells and the power distribution network.
 
 Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design
+Screenshots of floorplan def in magic
+<img width="1239" height="745" alt="image" src="https://github.com/user-attachments/assets/9252ba0b-9a5b-46c2-8ba1-88b028e0d21d" />
+
+
+Standard cells legally placed
+<img width="1279" height="765" alt="image" src="https://github.com/user-attachments/assets/88ac9115-894a-423d-9d8c-b4d24aa7bc19" />
+
 
 
 ![floorplan result](https://github.com/sneyathilak-byte/picorv32a-rtl-to-gdsii/blob/485ca4b940bbc99d4c8cd940d90cbda09c4da047/images/floorplan_result1.png)
