@@ -60,7 +60,8 @@ The different layer colors help distinguish the physical regions of the layout.
 
 **Screenshot 2: Different layers in the CMOS inverter layout**
 
-![Layout Layers](images/02_layout_layers.png)
+<img width="1288" height="760" alt="image" src="https://github.com/user-attachments/assets/b4753609-4188-4392-b59d-f88c96a02978" />
+
 
 ---
 
@@ -80,12 +81,12 @@ Their drain terminals are connected together to form the output terminal.
 The PMOS transistor is located in the N-well region.
 
 Its source terminal is connected to the positive supply voltage (VPWR), while its drain terminal is connected to the inverter output.
+<img width="957" height="598" alt="image" src="https://github.com/user-attachments/assets/c5afc7a1-797f-4b67-8cfb-e11bc2d96728" />
+
 
 The gate terminal is connected to the input signal.
 
-**Screenshot 3: Identification of the PMOS transistor**
 
-![PMOS](images/03_pmos_identification.png)
 
 ### 3.2 NMOS Transistor Identification
 
@@ -96,12 +97,16 @@ Its source terminal is connected to ground (VGND), while its drain terminal is c
 Its gate terminal is connected to the same input as the PMOS transistor.
 
 **Screenshot 4: Identification of the NMOS transistor**
+<img width="967" height="610" alt="image" src="https://github.com/user-attachments/assets/8b5dcd21-3506-4b82-ba5e-d7af73f29b72" />
 
-![NMOS](images/04_nmos_identification.png)
+
 
 ### 3.3 Understanding the Transistor Connections
 
 The CMOS inverter has the following connections:
+
+
+
 
 | Terminal | Connection |
 |---|---|
@@ -112,9 +117,18 @@ The CMOS inverter has the following connections:
 | NMOS Gate | Input A |
 | NMOS Drain | Output Y |
 
+<img width="969" height="660" alt="image" src="https://github.com/user-attachments/assets/dab19704-2f01-4d82-b5b0-f5fdf6345c41" />
+
+
+
+<img width="922" height="640" alt="image" src="https://github.com/user-attachments/assets/254d0b1d-ea2a-4904-a6dd-d743c513ddaf" />
+
+
 The PMOS and NMOS gates are connected together to form the input terminal A.
 
 Similarly, their drains are connected together to form the output terminal Y.
+<img width="961" height="615" alt="image" src="https://github.com/user-attachments/assets/d34ae60d-5893-47e1-9f84-800e9e944df7" />
+
 
 This arrangement allows the inverter to produce the complement of its input.
 
@@ -123,9 +137,7 @@ This arrangement allows the inverter to produce the complement of its input.
 | LOW | HIGH |
 | HIGH | LOW |
 
-**Screenshot 5: Verification of input and output connectivity**
 
-![Connectivity](images/05_connectivity.png)
 
 ---
 
@@ -162,11 +174,9 @@ The generated netlist contains the transistor connections and extracted parasiti
 
 **Screenshot 6: Executing extraction commands in Magic**
 
-![Extraction](images/06_extraction_commands.png)
+<img width="1276" height="769" alt="image" src="https://github.com/user-attachments/assets/39b999eb-d0b0-4e3c-8155-726d65d05ab9" />
 
-**Screenshot 7: Generated SPICE netlist**
 
-![SPICE Netlist](images/07_spice_netlist.png)
 
 ---
 
@@ -179,6 +189,14 @@ The simulation file used was:
 ```text
 sky130_inv_sim.spice
 ```
+
+<img width="1276" height="769" alt="image" src="https://github.com/user-attachments/assets/e7ef00bf-fbb4-4eca-9050-61b139c7e993" />
+
+
+Measuring unit distance in layout grid
+<img width="1600" height="706" alt="image" src="https://github.com/user-attachments/assets/8167c9df-811d-40af-b5c0-016e8ffafb0c" />
+
+
 
 The NMOS and PMOS model libraries were included in the simulation file.
 
@@ -255,7 +273,8 @@ The simulation was configured to observe the input and output waveforms over mul
 
 **Screenshot 8: Final NGSPICE simulation file**
 
-![Simulation File](images/08_simulation_file.png)
+
+<img width="454" height="574" alt="image" src="https://github.com/user-attachments/assets/b177edf2-06b7-4fbf-bfdb-1a86b030142e" />
 
 ---
 
@@ -280,9 +299,11 @@ When the input was LOW, the output was HIGH. When the input was HIGH, the output
 
 **Screenshot 9: NGSPICE transient simulation waveform**
 
-![Transient Waveform](images/09_transient_waveform.png)
 
----
+
+
+---<img width="1275" height="762" alt="image" src="https://github.com/user-attachments/assets/7e36b5ed-c388-44ce-baed-f71f5052a852" />
+
 
 ## 7. Timing Characterization
 
@@ -348,7 +369,21 @@ These reference levels were used to identify the corresponding points on the out
 
 Rise transition time is the time required for the output voltage to increase from 20% to 80% of its final voltage.
 
+RISING 20 percentage:
+<img width="1201" height="757" alt="image" src="https://github.com/user-attachments/assets/c3deeb6a-0b0b-4daa-94ac-e63617acec49" />
+
+
+RISING 50 percentage:
+<img width="1222" height="757" alt="image" src="https://github.com/user-attachments/assets/b7adbd75-9b57-45ee-b5d5-a9b5be92f295" />
+
+RISING 80 percentage:
+<img width="1231" height="762" alt="image" src="https://github.com/user-attachments/assets/8730f953-6036-4396-aaba-aa1d5a9ec43c" />
+
+
 From the NGSPICE waveform, the following cursor readings were obtained:
+
+<img width="970" height="769" alt="image" src="https://github.com/user-attachments/assets/a395ff1f-de14-4b42-9881-322cadc269a6" />
+
 
 | Percentage | Voltage | Time |
 |---|---:|---:|
@@ -401,6 +436,22 @@ The 50% crossing was also recorded at 4.05068 ns for propagation delay calculati
 Fall transition time is the time required for the output voltage to decrease from 80% to 20% of its initial voltage.
 
 The following cursor readings were obtained from the falling edge of the output waveform:
+FALLING 20 percentage:
+
+<img width="1215" height="768" alt="image" src="https://github.com/user-attachments/assets/c5193e68-285c-4648-9f27-89ad4e8a4344" />
+
+FALLING 50%:
+
+
+<img width="1249" height="771" alt="image" src="https://github.com/user-attachments/assets/52699377-b49c-44f0-a7f3-ef0e4faea99e" />
+
+FALLING 80%:
+<img width="1189" height="763" alt="image" src="https://github.com/user-attachments/assets/0bb85a5a-661d-4b40-8eac-32d9dc538a9c" />
+
+
+<img width="970" height="769" alt="image" src="https://github.com/user-attachments/assets/d3e75c95-7f02-4a3a-8336-641898e0d368" />
+
+
 
 | Percentage | Voltage | Time |
 |---|---:|---:|
