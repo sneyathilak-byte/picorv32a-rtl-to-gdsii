@@ -47,9 +47,8 @@ This process helps define the active areas for the NMOS and PMOS transistors.
 
 Transistors should be formed only in selected regions. Defining active regions helps separate the areas where devices will be fabricated.
 
-**Image 1 – Active region definition using Mask 1**
+<img width="1369" height="669" alt="image" src="https://github.com/user-attachments/assets/71466fcb-3e89-41a3-99a4-c659486271fd" />
 
-![Active region](images/01_active_region.png)
 
 ---
 
@@ -71,7 +70,8 @@ Field oxide provides electrical isolation between devices and prevents unwanted 
 
 **Image 2 – Field oxide formation using LOCOS**
 
-![Field oxide](images/02_field_oxide.png)
+<img width="1390" height="664" alt="image" src="https://github.com/user-attachments/assets/880ac60c-902a-4697-87c6-c8d1103c2267" />
+
 
 ---
 
@@ -95,8 +95,8 @@ This creates the required regions for fabricating both transistor types on the s
 The N-well and P-well provide the appropriate body regions for PMOS and NMOS transistors.
 
 **Image 3 – N-well and P-well formation**
+<img width="1222" height="703" alt="image" src="https://github.com/user-attachments/assets/49b5d838-4953-4e18-b397-12c46e5d0030" />
 
-![Well formation](images/03_well_formation.png)
 
 ---
 
@@ -133,7 +133,8 @@ Threshold voltage adjustment helps control when the transistor starts conducting
 
 **Image 4 – Threshold voltage adjustment**
 
-![Threshold voltage](images/04_threshold_voltage.png)
+<img width="1386" height="709" alt="image" src="https://github.com/user-attachments/assets/ee5943e0-99ad-4a8d-b355-c3c0d97f37a1" />
+
 
 ---
 
@@ -155,7 +156,9 @@ The gate oxide provides insulation between the gate and the channel while allowi
 
 **Image 5 – Gate oxide formation**
 
-![Gate oxide](images/05_gate_oxide.png)
+<img width="1282" height="694" alt="image" src="https://github.com/user-attachments/assets/0a588ac1-2a4c-4385-81ae-f42bcc3ebeda" />
+
+
 
 ### 6.2 Polysilicon Gate Formation (Mask 6)
 
@@ -175,7 +178,8 @@ The polysilicon gate acts as the control terminal of the MOS transistor. Applyin
 
 **Image 6 – Polysilicon gate formation**
 
-![Gate formation](images/06_gate_formation.png)
+
+<img width="1282" height="690" alt="image" src="https://github.com/user-attachments/assets/833c99e6-6e95-4970-8ba1-883a29bf593d" />
 
 ---
 
@@ -200,7 +204,8 @@ LDD formation improves transistor reliability, particularly in devices with shor
 
 **Image 7 – LDD formation**
 
-![LDD formation](images/07_ldd_formation.png)
+<img width="1288" height="708" alt="image" src="https://github.com/user-attachments/assets/4e141fc3-623c-43d1-bcaf-16590663664b" />
+
 
 ---
 
@@ -227,7 +232,7 @@ The sidewall spacers also help maintain the lightly doped regions close to the c
 
 **Image 8 – Sidewall spacer and source/drain formation**
 
-![Source and drain](images/08_source_drain.png)
+<img width="1294" height="706" alt="image" src="https://github.com/user-attachments/assets/55dd87e0-667b-4dda-9ab0-beb0f03e1815" />
 
 ---
 
@@ -247,13 +252,16 @@ The transistor terminals must be electrically accessible so that they can be con
 
 **Image 9 – Contact formation and local interconnect**
 
-![Contact formation](images/09_contact_formation.png)
+<img width="1306" height="694" alt="image" src="https://github.com/user-attachments/assets/d759c1ef-28a5-4a77-813b-7e096d96cb63" />
+
 
 ---
 
 ## 10. Higher-Level Metal Formation
 
 After the transistor contacts are formed, additional insulating and conducting layers are created to connect the devices.
+<img width="1363" height="696" alt="image" src="https://github.com/user-attachments/assets/50354789-3715-422a-a6fe-b6cbacc04da5" />
+
 
 ### 10.1 Interlayer Dielectric Deposition
 
@@ -265,7 +273,8 @@ This layer separates the transistor structures from the metal interconnections t
 
 **Image 10 – Dielectric deposition**
 
-![Dielectric deposition](images/10_dielectric_deposition.png)
+<img width="1363" height="696" alt="image" src="https://github.com/user-attachments/assets/c5c34d11-2979-4c0f-813a-7746a719b7e1" />
+
 
 ### 10.2 Chemical Mechanical Polishing (CMP)
 
@@ -279,7 +288,12 @@ A flatter surface makes it easier to form the next layers accurately.
 
 **Image 11 – CMP process**
 
-![CMP](images/11_cmp.png)
+
+<img width="1261" height="705" alt="image" src="https://github.com/user-attachments/assets/966a09c4-fdba-440f-abd2-1910b3dbb95d" />
+
+<img width="1246" height="696" alt="image" src="https://github.com/user-attachments/assets/d3b12ffb-f479-4d77-9399-575284de39fe" />
+
+
 
 ### 10.3 Contact Plug Formation
 
@@ -291,9 +305,7 @@ Excess material is removed using CMP to obtain a flat surface.
 
 These plugs provide vertical electrical connections between the transistor terminals and the metal layer above.
 
-**Image 12 – Contact plug formation**
 
-![Contact plugs](images/12_contact_plugs.png)
 
 ### 10.4 Metal 1 Deposition
 
@@ -303,9 +315,7 @@ Aluminium is used as the conductor in the illustrated fabrication process.
 
 This metal layer will be patterned to create the required electrical connections.
 
-**Image 13 – Metal 1 deposition**
-
-![Metal 1 deposition](images/13_metal1_deposition.png)
+<img width="1284" height="703" alt="image" src="https://github.com/user-attachments/assets/8178aa6e-2c18-41cd-baff-2e64fdb8e25d" />
 
 ### 10.5 Metal 1 Patterning
 
@@ -316,10 +326,8 @@ Photoresist is applied, and the required metal pattern is transferred using a ma
 Plasma etching removes the unwanted aluminium, leaving the required metal connections.
 
 These metal lines connect different transistor terminals through the contact plugs.
+<img width="1825" height="963" alt="m" src="https://github.com/user-attachments/assets/d4e86238-6189-4136-88ff-4635cd24dc26" />
 
-**Image 14 – Metal 1 patterning**
-
-![Metal 1 patterning](images/14_metal1_patterning.png)
 
 ### 10.6 Inter-Metal Dielectric Formation
 
@@ -328,10 +336,9 @@ After Metal 1 formation, another insulating layer of silicon dioxide is deposite
 CMP is used again to obtain a planar surface.
 
 This insulating layer separates Metal 1 from the next metal layer.
+<img width="1562" height="982" alt="intermetaloxide" src="https://github.com/user-attachments/assets/1c50b796-5a43-44dd-a810-f895e281294a" />
 
-**Image 15 – Inter-metal oxide deposition and planarization**
 
-![Intermetal oxide](images/15_intermetal_oxide.png)
 
 ### 10.7 Via Formation
 
@@ -341,11 +348,10 @@ These openings expose selected regions of Metal 1.
 
 A conductive liner, such as titanium nitride, is deposited inside the vias before they are filled with conductive material.
 
-The vias provide vertical electrical connections between different metal layers.
+The vias provide vertical electrical connections between different metal layer.
 
-**Image 16 – Via formation**
+<img width="1589" height="977" alt="via" src="https://github.com/user-attachments/assets/d61905c5-b91e-4142-872d-261b5e3eb623" />
 
-![Via formation](images/16_via_formation.png)
 
 ### 10.8 Metal 2 Formation
 
@@ -358,8 +364,8 @@ It connects to Metal 1 through the previously formed vias and provides additiona
 The metal pattern is defined using photolithography and etching.
 
 **Image 17 – Metal 2 formation**
+<img width="1305" height="708" alt="image" src="https://github.com/user-attachments/assets/a1743f6c-0d6c-4e8a-be7c-9b46cef7847c" />
 
-![Metal 2](images/17_metal2.png)
 
 ### 10.9 Final Passivation
 
@@ -371,9 +377,7 @@ It protects the integrated circuit from moisture, contamination, and other envir
 
 Selected openings are provided wherever external electrical connections are required.
 
-**Image 18 – Final passivation layer**
 
-![Passivation](images/18_passivation.png)
 
 ---
 
@@ -389,7 +393,9 @@ The final structure shows how the individual transistor regions are connected to
 
 **Image 19 – Final fabricated CMOS structure**
 
-![Final CMOS structure](images/19_final_structure.png)
+
+<img width="1101" height="699" alt="image" src="https://github.com/user-attachments/assets/469a2f82-10cb-4163-a763-9527d10e13db" />
+
 
 ---
 
