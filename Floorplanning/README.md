@@ -44,6 +44,7 @@ To start the floorplanning stage, I used the following command in the OpenLane i
 run_floorplan
 ```
 
+![Floorplanning Execution][def]
 This command starts the floorplanning process in OpenLane.
 
 During this stage, I observed the following operations:
@@ -103,3 +104,5 @@ I also learned about core area, floorplanning parameters, I/O pin placement, tap
 
 Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design.sss
  this was u gave frist see
+
+![floorplan result](image.png)
