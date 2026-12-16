@@ -159,6 +159,18 @@ extract all
 ```
 
 This command extracts the electrical information from the layout and generates an extraction file.
+### SKY130 CMOS Inverter Layout and LEF Generation
+
+The CMOS inverter layout was created and inspected using Magic VLSI with the SKY130A technology.
+
+The inverter layout contains the NMOS and PMOS transistor structures, input and output connections, and power supply connections.
+
+After creating the layout, the LEF (Library Exchange Format) file was generated using the Magic `lef write` command. The terminal output confirmed the generation of `sky130_inv.lef`.
+
+The generated LEF file provides the physical information required to represent the standard cell in a physical design flow.
+
+![Uploading image.png…]()
+
 
 ### 4.2 Generating the SPICE Netlist
 
