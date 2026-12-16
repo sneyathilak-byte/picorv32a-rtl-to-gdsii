@@ -34,6 +34,11 @@ The final GDSII file is:
 | File size | Approximately 47 MB |
 | Generation status | File generated successfully |
 
+
+Figure X: Full-Chip GDSII Layout of PicoRV32A Opened in Magic VLSI.
+
+<img width="1308" height="831" alt="image" src="https://github.com/user-attachments/assets/ad1473c0-fb1e-4988-8292-0e7ff154dc87" />
+
 ## 5. Layout Inspection
 
 The generated GDSII file was opened using Magic with the SKY130A technology file.
