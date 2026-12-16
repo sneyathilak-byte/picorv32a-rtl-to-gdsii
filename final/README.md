@@ -39,6 +39,8 @@ The final GDSII file is:
 The generated GDSII file was opened using Magic with the SKY130A technology file.
 
 The layout was inspected to verify that the generated physical design could be loaded and viewed.
+<img width="1261" height="760" alt="image" src="https://github.com/user-attachments/assets/1ca3ae09-b71d-4e17-9f2e-3188e5ca8365" />
+
 
 ## 6. Observations
 
