@@ -55,6 +55,9 @@ To start the placement stage, I used the following command in the OpenLane inter
 run_placement
 ```
 
+<img width="1279" height="766" alt="image" src="https://github.com/user-attachments/assets/f9598e39-e512-44bc-b9b5-83a4b3703761" />
+
+
 OpenLane performed the placement operations, including global placement, placement optimization and detailed placement.
 
 The process generated the placement-related results, reports and log files.
@@ -62,6 +65,11 @@ The process generated the placement-related results, reports and log files.
 ## 5. Placement Results
 
 After running placement, I observed the design statistics in the terminal.
+
+<img width="1272" height="763" alt="image" src="https://github.com/user-attachments/assets/cb1a1263-34cd-4fed-8f6f-000070cc5be7" />
+<img width="1273" height="751" alt="image" src="https://github.com/user-attachments/assets/901b4ad5-2650-45c6-88c5-a89cfb506926" />
+
+
 
 Some of the reported values were:
 
@@ -92,7 +100,11 @@ The LEF file provides the technology and standard-cell layout information, while
 
 The following image shows the PicoRV32A layout after placement.
 
-![PicoRV32A Placement Layout](../images/placement.png)
+<img width="1239" height="745" alt="image" src="https://github.com/user-attachments/assets/f41b32e1-eb41-4fd3-a4ac-d9f71222d464" />
+
+<img width="1279" height="765" alt="image" src="https://github.com/user-attachments/assets/c275bd8a-bb87-4f54-8ee2-384c939329aa" />
+
+
 
 ## 7. Results and Observations
 
