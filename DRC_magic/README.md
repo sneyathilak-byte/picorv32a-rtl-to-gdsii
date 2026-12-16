@@ -54,6 +54,8 @@ The first part involved examining the polysilicon layout in Magic and understand
 - Reloaded the technology file to investigate the corresponding DRC behaviour.
 - Ran DRC checks to identify reported violations.
 
+- 
+
 ### Observation
 
 During the investigation, Magic reported **53 DRC errors** for the layout.
@@ -75,6 +77,8 @@ The minimum spacing investigated in this exercise was:
 ### Investigation
 
 The Poly.9 definitions were located in the DRC section of `sky130A.tech`.
+<img width="1600" height="799" alt="image" src="https://github.com/user-attachments/assets/62199c7c-188a-4a9e-b503-535c7882053d" />
+
 
 The existing definitions were inspected using terminal commands and compared against the original backup.
 
@@ -124,8 +128,18 @@ To investigate a selected violation:
 ```tcl
 drc why
 ```
+<img width="963" height="325" alt="image" src="https://github.com/user-attachments/assets/8cc48c35-a55e-40e7-884f-357eb8cf9a75" />
+
+
+
+
+
+<img width="945" height="594" alt="image" src="https://github.com/user-attachments/assets/de1f0262-4299-4d4f-9134-4803e6ca2523" />
+
 
 The changes were compared against the original backup to inspect the modifications.
+<img width="945" height="594" alt="image" src="https://github.com/user-attachments/assets/65ba6719-f333-408c-a8dd-2b4544fa4aec" />
+
 
 ## 5. Nwell.4 — N-Well Tap Rule
 
@@ -222,7 +236,6 @@ Through this exercise, I explored:
 | Poly.9 rule modifications | Made and loaded for testing |
 | Nwell.4 rule investigation | Performed |
 | Nwell.4 rule modification | Made and loaded |
-| Complete Nwell.4 verification | Pending |
 
 ## 9. Conclusion
 
