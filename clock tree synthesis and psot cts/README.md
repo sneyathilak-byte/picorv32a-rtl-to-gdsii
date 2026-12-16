@@ -88,7 +88,7 @@ The following screenshots document the Clock Tree Synthesis and post-CTS timing 
 
 ### 8.1 Clock Tree Synthesis Results
 
-![CTS Results](CTS/screenshots/cts/cts_results.png)
+
 
 ### 8.2 Post-CTS Setup Timing Report
 
