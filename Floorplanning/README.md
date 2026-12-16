@@ -117,12 +117,10 @@ Through this stage, I explored how a synthesized netlist is prepared for physica
 I also learned about core area, floorplanning parameters, I/O pin placement, tap cells and the power distribution network.
 
 Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design
-Screenshots of floorplan def in magic
-<img width="1239" height="745" alt="image" src="https://github.com/user-attachments/assets/9252ba0b-9a5b-46c2-8ba1-88b028e0d21d" />
 
 
-Standard cells legally placed
-<img width="1279" height="765" alt="image" src="https://github.com/user-attachments/assets/88ac9115-894a-423d-9d8c-b4d24aa7bc19" />
+
+
 
 
 
