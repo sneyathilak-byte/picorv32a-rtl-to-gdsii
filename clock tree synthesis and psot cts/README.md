@@ -87,24 +87,13 @@ Although timing performance improved significantly, the design still exhibited n
 The following screenshots document the Clock Tree Synthesis and post-CTS timing analysis.
 
 ### 8.1 Clock Tree Synthesis Results
+<img width="1323" height="798" alt="image" src="https://github.com/user-attachments/assets/64aa6ac8-3a39-4e4d-987f-1d0ae2bd7a55" />
 
 
 
-### 8.2 Post-CTS Setup Timing Report
+futher optimisation 
+<img width="1288" height="772" alt="image" src="https://github.com/user-attachments/assets/4e39b5eb-23a1-49fe-8ce1-f8d872949f86" />
 
-![Post-CTS Setup Timing](CTS/screenshots/post_cts/post_cts_setup.png)
-
-### 8.3 Post-CTS Hold Timing Report
-
-![Post-CTS Hold Timing](CTS/screenshots/post_cts/post_cts_hold.png)
-
-### 8.4 Post-CTS WNS and TNS
-
-![Post-CTS WNS and TNS](CTS/screenshots/post_cts/post_cts_wns_tns.png)
-
-### 8.5 Timing Optimization Results
-
-![Timing Optimization Results](CTS/screenshots/post_cts/timing_optimization.png)
 
 ---
 
