@@ -23,6 +23,8 @@ For understanding timing analysis, consider two flip-flops:
 - Combinational Logic: Logic present between the two flip-flops.
 
 An ideal clock assumes that the clock reaches both flip-flops at exactly the same time.
+<img width="1794" height="1030" alt="image" src="https://github.com/user-attachments/assets/2911bb36-7b95-410d-a18a-6d4e1ef2d0f0" />
+
 
 ### Setup Time
 
@@ -89,6 +91,8 @@ Where:
 - \(t_2\) = Clock arrival time at flip-flop 2.
 
 The main objective of CTS is to reduce clock skew and maintain balanced clock arrival times.
+<img width="1564" height="958" alt="image" src="https://github.com/user-attachments/assets/5e517461-4b25-4a30-bbba-f418eb678888" />
+
 
 ### Clock Tree with Buffering
 
@@ -101,12 +105,19 @@ The buffers help:
 - Control clock transition time.
 
 The clock network is designed so that the clock reaches different flip-flops with minimal skew.
+<img width="1918" height="1005" alt="image" src="https://github.com/user-attachments/assets/e5476b41-bcb6-4292-b0c1-2450938b6a53" />
+
+
+AFTER
+<img width="1901" height="965" alt="image" src="https://github.com/user-attachments/assets/a745f9c3-7d12-4476-ac8a-0ff25eb18fd0" />
+
 
 ---
 
 ## 3. Power-Aware Clock Tree Synthesis
 
 Clock signals continuously switch during circuit operation. This switching activity contributes to dynamic power consumption.
+<img width="1040" height="745" alt="image" src="https://github.com/user-attachments/assets/596d9e75-4605-4e44-98ac-c8f9eb5434b2" />
 
 Clock gating is used to reduce unnecessary clock switching in parts of a circuit that are not currently required.
 
@@ -148,6 +159,9 @@ A balanced buffer tree is designed by distributing similar loads across buffers 
 
 Crosstalk occurs when signals on nearby wires interfere with each other due to coupling capacitance.
 
+<img width="994" height="704" alt="image" src="https://github.com/user-attachments/assets/7e152d8f-1792-4dd9-970b-c9dc67d9945d" />
+
+
 A switching signal on one wire can affect the voltage of a neighbouring wire and introduce unwanted noise or glitches.
 
 ### Impact of Crosstalk on Clock Skew
@@ -155,6 +169,9 @@ A switching signal on one wire can affect the voltage of a neighbouring wire and
 Crosstalk can also affect the delay of clock signals.
 
 If one clock path experiences additional delay due to interference, the clock arrival times at different flip-flops may become unequal.
+
+<img width="1798" height="1061" alt="image" src="https://github.com/user-attachments/assets/980b7d96-a895-4a5e-8d5c-610a8dd5a2a4" />
+
 
 This can increase clock skew and affect timing performance.
 
@@ -164,6 +181,9 @@ Clock net shielding is used to reduce coupling between clock wires and neighbour
 
 Additional wires connected to power or ground are placed alongside clock wires.
 
+<img width="1883" height="967" alt="image" src="https://github.com/user-attachments/assets/680a9c0c-f33f-4445-8637-9ecf691dde3a" />
+
+
 These shield wires help reduce unwanted coupling and improve signal integrity.
 
 ---
@@ -171,6 +191,9 @@ These shield wires help reduce unwanted coupling and improve signal integrity.
 ## 5. Timing Analysis with Real Clocks
 
 After CTS, the clock network contains actual buffers and physical interconnections.
+
+
+
 
 Therefore, the clock no longer reaches all flip-flops at exactly the same time.
 
@@ -199,6 +222,9 @@ Where:
 - S = Setup time.
 - SU = Setup uncertainty.
 
+- <img width="1920" height="1034" alt="image" src="https://github.com/user-attachments/assets/70592bf9-4f69-4e20-bdf2-12a7020df782" />
+
+
 Slack is calculated as:
 
 \[
@@ -210,6 +236,8 @@ Positive slack indicates that the setup requirement is satisfied, while negative
 ### Hold Analysis with Real Clocks
 
 Hold analysis checks whether the new data arrives too early at the capture flip-flop.
+
+<img width="1677" height="1015" alt="image" src="https://github.com/user-attachments/assets/a0ff6555-97c9-4711-9713-4676b08e368b" />
 
 The hold condition is:
 
