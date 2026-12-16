@@ -23,6 +23,11 @@ The extraction process estimated:
 - Parasitic effects associated with routed nets.
 
 These values were stored in the SPEF file for use during timing analysis.
+<img width="1321" height="787" alt="image" src="https://github.com/user-attachments/assets/2e136a55-822f-44d2-b1fd-e88b0efb92cf" />
+
+
+<img width="1270" height="762" alt="image" src="https://github.com/user-attachments/assets/aa80e00f-0594-494c-b8cb-6f10319fc26a" />
+
 
 ## 4. Post-Extraction Timing Results
 
@@ -34,6 +39,8 @@ The final timing summary reported the following results:
 | TNS | -350.59 ns |
 
 The extracted parasitic information was incorporated into the post-routing timing analysis.
+<img width="1270" height="762" alt="image" src="https://github.com/user-attachments/assets/652ad762-1bf1-486d-a50c-96a6e8751e54" />
+
 
 ## 5. Observations
 
