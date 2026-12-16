@@ -54,6 +54,8 @@ The LVS comparison reported seven total errors. Therefore, LVS was not considere
 Antenna checking was performed to identify nets that violated antenna rules.
 
 The reported results were:
+<img width="1270" height="766" alt="image" src="https://github.com/user-attachments/assets/5491a2d6-bfec-42b9-865c-3560dd3c530f" />
+
 
 | Parameter | Result |
 |---|---:|
