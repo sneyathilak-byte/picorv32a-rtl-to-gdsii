@@ -107,4 +107,4 @@ I also learned about core area, floorplanning parameters, I/O pin placement, tap
 Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design
 
 
-![floorplan result](floorplan_result1.png)
+![floorplan result](https://github.com/sneyathilak-byte/picorv32a-rtl-to-gdsii/blob/485ca4b940bbc99d4c8cd940d90cbda09c4da047/images/floorplan_result1.png)
