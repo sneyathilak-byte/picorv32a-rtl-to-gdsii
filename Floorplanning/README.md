@@ -56,7 +56,9 @@ During this stage, I observed the following operations:
 
 Each operation contributes to preparing the design for the following physical design stages.
 
-![floorplan run](../images/floorplan_run.png)
+## Floorplanning
+
+![Floorplanning Execution](images/floorplan_execution.png)
 
 ## 5. I/O Pin Placement
 
@@ -102,10 +104,7 @@ Through this stage, I explored how a synthesized netlist is prepared for physica
 
 I also learned about core area, floorplanning parameters, I/O pin placement, tap cells and the power distribution network.
 
-Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design.sss
- this was u gave frist see
-<<<<<<< HEAD
+Visualizing the floorplan using Magic helped me connect the commands executed in OpenLane with the actual physical representation of the design
 
-![floorplan result](image.png)
-=======
->>>>>>> 46859561ffe4c5a2d211f5beba845061662d9111
+
+![floorplan result](floorplan_result1.png)
