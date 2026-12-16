@@ -41,6 +41,15 @@ The generated GDSII file was opened using Magic with the SKY130A technology file
 The layout was inspected to verify that the generated physical design could be loaded and viewed.
 <img width="1261" height="760" alt="image" src="https://github.com/user-attachments/assets/1ca3ae09-b71d-4e17-9f2e-3188e5ca8365" />
 
+### LEF and MAGLEF View Generation
+
+The LEF generation process was completed for the PicoRV32A design using the SKY130A technology.
+
+Magic VLSI successfully read the generated LEF file and generated the corresponding MAGLEF view.
+
+<img width="1282" height="781" alt="image" src="https://github.com/user-attachments/assets/96e2588c-ab55-4466-845f-8b2b49e0d2af" />
+
+
 
 ## 6. Observations
 
