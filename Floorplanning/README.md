@@ -44,7 +44,7 @@ To start the floorplanning stage, I used the following command in the OpenLane i
 run_floorplan
 ```
 
-![Floorplanning Execution][def]
+![Floorplaning execution](https://github.com/sneyathilak-byte/picorv32a-rtl-to-gdsii/blob/29f83cbbb08c299bcaa933e502b9fedec22c3782/images/floorplan_execution.jpeg)
 This command starts the floorplanning process in OpenLane.
 
 During this stage, I observed the following operations:
