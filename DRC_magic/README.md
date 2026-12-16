@@ -154,6 +154,7 @@ The `nwell.mag` layout was loaded:
 ```tcl
 load nwell.mag
 ```
+<img width="1005" height="628" alt="image" src="https://github.com/user-attachments/assets/81fe1199-2083-45db-aeeb-13f6a0be59ac" />
 
 The Nwell.4 definition was investigated in the DRC section of `sky130A.tech`.
 
