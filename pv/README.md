@@ -28,6 +28,8 @@ The Magic DRC report showed:
 | Verification Status | Zero violations reported |
 
 The report indicated a violation count of zero.
+<img width="1288" height="774" alt="image" src="https://github.com/user-attachments/assets/724d675a-494b-4173-8515-34bc85c99888" />
+
 
 ## 4. Layout Versus Schematic (LVS)
 
