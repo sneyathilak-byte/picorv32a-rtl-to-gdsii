@@ -68,23 +68,28 @@ The following screenshots should be included as evidence of the routing and post
 
 ### 7.1 Detailed Routing Progress
 
-![Detailed Routing Progress](Routing/screenshots/detailed_routing.png)
+<img width="1252" height="763" alt="image" src="https://github.com/user-attachments/assets/8a7e73a5-2b09-4d37-b7fc-b3352d8e783b" />
+
+
+<img width="1234" height="742" alt="image" src="https://github.com/user-attachments/assets/ddf0fb46-046f-4da4-ab54-b9a3552ed9dc" />
+
 
 ### 7.2 Routing Violation Summary
 
-![Routing Violation Summary](Routing/screenshots/routing_violations.png)
 
-### 7.3 Post-Routing Setup Timing
 
-![Post-Routing Setup Timing](Routing/screenshots/post_routing_setup.png)
+<img width="1273" height="790" alt="image" src="https://github.com/user-attachments/assets/77bf520a-9438-4e47-aecf-ac3916a249cb" />
 
-### 7.4 Post-Routing WNS and TNS
 
-![Post-Routing WNS and TNS](Routing/screenshots/post_routing_wns_tns.png)
+### 7.3 Post-Routing WNS and TNS
 
-### 7.5 SPEF Extraction
+<img width="1270" height="762" alt="image" src="https://github.com/user-attachments/assets/d091ae12-c439-4337-8c8d-64b547669277" />
 
-![SPEF Extraction](Routing/screenshots/spef_extraction.png)
+
+### 7.4 SPEF Extraction
+
+<img width="1321" height="787" alt="image" src="https://github.com/user-attachments/assets/a549db3a-00e8-4b67-abba-8fb6e0f601df" />
+
 
 ## 8. Conclusion
 
