@@ -56,9 +56,7 @@ During this stage, I observed the following operations:
 
 Each operation contributes to preparing the design for the following physical design stages.
 
-## Floorplanning
 
-![Floorplanning Execution](images/floorplan_execution.png)
 
 ## 5. I/O Pin Placement
 
