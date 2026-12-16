@@ -115,19 +115,23 @@ The following screenshots document the pre-CTS timing analysis.
 
 ### 9.1 Setup Timing Report
 
-![Pre-CTS Setup Timing](screenshots/pre_cts/pre_cts_setup.png)
+<img width="1276" height="763" alt="image" src="https://github.com/user-attachments/assets/a9de17ca-6d07-4a21-afcf-fe6fddfd6209" />
+
 
 ### 9.2 Hold Timing Report
 
-![Pre-CTS Hold Timing](screenshots/pre_cts/pre_cts_hold.png)
+<img width="1285" height="766" alt="image" src="https://github.com/user-attachments/assets/825a1c24-74d5-4c9c-80a2-0b2e4c3b98a9" />
+
 
 ### 9.3 WNS and TNS Results
 
-![Pre-CTS WNS and TNS](screenshots/pre_cts/pre_cts_wns_tns.png)
+<img width="1285" height="766" alt="image" src="https://github.com/user-attachments/assets/5cbf8356-44c7-489d-a005-0804880eb89d" />
+
 
 ### 9.4 Critical Path Investigation
 
-![Pre-CTS Critical Path](screenshots/pre_cts/pre_cts_critical_path.png)
+<img width="1275" height="772" alt="image" src="https://github.com/user-attachments/assets/5ee92d4a-e618-498d-b4b6-c6ce4ae291c0" />
+
 
 ## 10. Conclusion
 
