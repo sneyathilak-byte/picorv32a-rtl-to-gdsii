@@ -27,6 +27,9 @@ The custom standard-cell design repository was used to access the CMOS inverter 
 
 The inverter layout was opened in Magic using the Sky130 technology file.
 
+<img width="1588" height="741" alt="image" src="https://github.com/user-attachments/assets/3e71b3f1-78e8-43cf-a0a9-50d3254c7075" />
+
+
 Command used:
 
 ```bash
@@ -37,7 +40,7 @@ This opened the CMOS inverter layout in the Magic layout editor.
 
 The `.mag` file contains the physical layout information of the inverter, including its different semiconductor and interconnect layers.
 
-**Screenshot 1: Opening the CMOS inverter layout**
+
 
 
 
