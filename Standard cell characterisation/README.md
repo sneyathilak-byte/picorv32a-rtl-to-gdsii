@@ -313,58 +313,54 @@ When the input was LOW, the output was HIGH. When the input was HIGH, the output
 After obtaining the transient waveform, the output transition times were measured using the NGSPICE waveform cursor.
 
 The timing measurements were performed using 20%, 50%, and 80% of the supply voltage.
-
 ### 7.1 Calculation of Reference Voltage Levels
 
-The supply voltage used was:
+**Given:**
 
-\[
-V_{DD}=3.3\,V
-\]
+Supply voltage, VDD = 3.3 V
 
-The reference voltage levels were calculated as follows.
+**1. Calculation of 20% Voltage Level**
 
-**20% voltage level:**
+V20% = (20/100) × VDD
 
-\[
-V_{20\%}=0.20\times V_{DD}
-\]
+= (20/100) × 3.3
 
-\[
-=0.20\times3.3
-\]
+= 0.20 × 3.3
 
-\[
-\boxed{V_{20\%}=0.66\,V}
-\]
+V20% = 0.66 V
 
-**50% voltage level:**
+**2. Calculation of 50% Voltage Level**
 
-\[
-V_{50\%}=0.50\times V_{DD}
-\]
+V50% = (50/100) × VDD
 
-\[
-=0.50\times3.3
-\]
+= (50/100) × 3.3
 
-\[
-\boxed{V_{50\%}=1.65\,V}
-\]
+= 0.50 × 3.3
 
-**80% voltage level:**
+V50% = 1.65 V
 
-\[
-V_{80\%}=0.80\times V_{DD}
-\]
+**3. Calculation of 80% Voltage Level**
 
-\[
-=0.80\times3.3
-\]
+V80% = (80/100) × VDD
 
-\[
-\boxed{V_{80\%}=2.64\,V}
-\]
+= (80/100) × 3.3
+
+= 0.80 × 3.3
+
+V80% = 2.64 V
+
+**Result:**
+
+20% voltage level = 0.66 V
+
+50% voltage level = 1.65 V
+
+80% voltage level = 2.64 V
+
+
+
+
+
 
 These reference levels were used to identify the corresponding points on the output waveform.
 
@@ -395,44 +391,41 @@ From the NGSPICE waveform, the following cursor readings were obtained:
 | 80% | 2.63979 V | 4.07978 ns |
 
 The rise transition time is calculated using:
+### 7.2 Calculation of Output Rise Transition Time
 
-\[
-t_r=t_{80\%}-t_{20\%}
-\]
+The output rise transition time is calculated using the 20% and 80% voltage crossing points.
 
-Substituting the measured values:
+**Formula:**
 
-\[
-t_r=4.07978-4.02000
-\]
+tr = t80% − t20%
 
-\[
-t_r=0.05978\,ns
-\]
+**Measured values:**
 
-Since:
+t80% = 4.07978 ns
 
-\[
-1\,ns=1000\,ps
-\]
+t20% = 4.02000 ns
 
-Therefore:
+**Substituting the values:**
 
-\[
-t_r=0.05978\times1000
-\]
+tr = 4.07978 − 4.02000
 
-\[
-\boxed{t_r=59.78\,ps}
-\]
+tr = 0.05978 ns
 
-Thus, the measured output rise transition time is **59.78 ps**.
+**Unit conversion:**
 
-The 50% crossing was also recorded at 4.05068 ns for propagation delay calculation.
+1 ns = 1000 ps
 
-**Screenshot 10: Output rising transition and cursor measurements**
+tr = 0.05978 × 1000
 
-![Rise Transition](images/10_rise_transition.png)
+tr = 59.78 ps
+
+**Result:**
+
+Output rise transition time, tr = 59.78 ps.
+
+The 50% voltage crossing was also recorded at 4.05068 ns for propagation delay calculation.
+
+
 
 ### 7.3 Fall Transition Time Calculation
 
@@ -462,39 +455,43 @@ FALLING 80%:
 | 50% | 1.65007 V | 2.15000 ns |
 | 20% | 0.660208 V | 2.17952 ns |
 
-The fall transition time is calculated using:
+### 7.3 Calculation of Output Fall Transition Time
 
-\[
-t_f=t_{20\%}-t_{80\%}
-\]
+The output fall transition time is calculated using the 80% and 20% voltage crossing points.
 
-Substituting the measured values:
+**Formula:**
 
-\[
-t_f=2.17952-2.11975
-\]
+tf = t20% − t80%
 
-\[
-t_f=0.05977\,ns
-\]
+**Measured values:**
 
-Converting into picoseconds:
+t20% = 2.17952 ns
 
-\[
-t_f=0.05977\times1000
-\]
+t80% = 2.11975 ns
 
-\[
-\boxed{t_f=59.77\,ps}
-\]
+**Substituting the values:**
+
+tf = 2.17952 − 2.11975
+
+tf = 0.05977 ns
+
+**Unit conversion:**
+
+1 ns = 1000 ps
+
+tf = 0.05977 × 1000
+
+tf = 59.77 ps
+
+**Result:**
+
+Output fall transition time, tf = 59.77 ps.
 
 Thus, the measured output fall transition time is **59.77 ps**.
 
 The 50% crossing was recorded at 2.15000 ns for propagation delay calculation.
 
-**Screenshot 11: Output falling transition and cursor measurements**
 
-![Fall Transition](images/11_fall_transition.png)
 
 ### 7.4 Understanding Propagation Delay
 
@@ -502,26 +499,41 @@ Propagation delay is the time difference between the 50% voltage crossing of the
 
 For a CMOS inverter, two propagation delays are considered.
 
-**1. High-to-Low propagation delay (\(t_{PHL}\))**
 
-This is the time taken by the output to change from HIGH to LOW when the input changes from LOW to HIGH.
 
-\[
-t_{PHL}=t_{\text{output falling, 50\%}}-
-t_{\text{input rising, 50\%}}
-\]
+###  Calculation of High-to-Low Propagation Delay (tPHL)
 
-**2. Low-to-High propagation delay (\(t_{PLH}\))**
+The high-to-low propagation delay is the time taken by the output to change from HIGH to LOW when the input changes from LOW to HIGH.
 
-This is the time taken by the output to change from LOW to HIGH when the input changes from HIGH to LOW.
+**Formula:**
 
-\[
-t_{PLH}=t_{\text{output rising, 50\%}}-
-t_{\text{input falling, 50\%}}
-\]
+tPHL = t(output falling, 50%) − t(input rising, 50%)
 
-The output 50% crossing measurements obtained were:
+**Where:**
 
+- t(output falling, 50%) = Output falling edge 50% crossing time.
+- t(input rising, 50%) = Input rising edge 50% crossing time.
+
+**Result:**
+
+The high-to-low propagation delay is calculated by subtracting the input rising 50% crossing time from the output falling 50% crossing time.
+
+**2. Low-to-High Propagation Delay (tPLH)**
+
+The low-to-high propagation delay is the time taken by the output to change from LOW to HIGH when the input changes from HIGH to LOW.
+
+**Formula:**
+
+tPLH = t(output rising, 50%) − t(input falling, 50%)
+
+**Where:**
+
+- t(output rising, 50%) = Output rising edge 50% crossing time.
+- t(input falling, 50%) = Input falling edge 50% crossing time.
+
+**Measured values:**
+
+The output 50% crossing measurements obtained were used to calculate the low-to-high propagation delay.
 | Output Transition | 50% Crossing Time |
 |---|---:|
 | Falling | 2.15000 ns |
