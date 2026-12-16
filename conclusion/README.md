@@ -45,6 +45,8 @@ The final timing results indicate that setup timing violations remained after ro
 | KLayout DRC | Not confirmed |
 
 The physical verification results show that additional investigation is required before considering the design fully clean.
+<img width="1240" height="771" alt="image" src="https://github.com/user-attachments/assets/ac9a1fee-2371-44d3-95af-ea82358853a1" />
+
 
 ## 5. Learning Outcomes
 
