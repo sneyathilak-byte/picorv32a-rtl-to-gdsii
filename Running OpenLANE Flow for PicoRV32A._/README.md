@@ -123,8 +123,12 @@ picorv32a.placement.def.png
 - `.png` file provides a visual representation of the placed design.
 
 ### Placement Screenshot
+![Uploading image.png…]()
 
-![PicoRV32A Standard Cell Placement](screenshots/day4/picorv32a_placement.png)
+
+
+<img width="1279" height="765" alt="image" src="https://github.com/user-attachments/assets/96b7bfcd-9078-40ab-9204-b391cf9812b5" />
+
 
 ### Commands Used
 
