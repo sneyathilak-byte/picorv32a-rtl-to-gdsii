@@ -39,7 +39,7 @@ The `.mag` file contains the physical layout information of the inverter, includ
 
 **Screenshot 1: Opening the CMOS inverter layout**
 
-![Opening Magic](images/01_magic_open.png)
+
 
 ### 2.2 Understanding the Different Layout Layers
 
